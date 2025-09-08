@@ -1,0 +1,65 @@
+body{
+  background-color:#3A2E3F ;
+}
+.chessboard{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 480px;
+    height: 480px;
+    margin: auto;
+}
+.row{
+    display: flex;
+}
+.square{
+    width: 60px;
+    height: 60px;
+}
+.white{
+   /* background-color:#EBECD0 #f0d9b5;
+   #b58863*/
+    background-color: #EADCF8;
+}
+.black{
+    background-color: #7E57C2;
+}
+img{
+ width: 60px;
+ cursor: grab;
+ position: absolute;
+ transition: left 0.1s ease, top 0.1s ease;
+}
+img.dragging{
+  cursor: grabbing !important;
+   z-index: 1000;
+   transition: none;
+}
+.point{
+    height: 20px;
+    width: 20px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+.promotion{
+  position: absolute;
+  border-radius: 0px;
+  width: 60px;
+  height: 60px;
+  background-color: white;
+
+}
+.attack{
+    font-size: 60px;
+    position: absolute;
+    width: 0px;
+    height: 0px;
+    left: 0px;
+    color: rgba(0, 0, 0, 0.2);
+}
+.warning{
+  width: 60px;
+  height: 60px;
+  position: absolute;
+  border-radius: 0px;
+}
