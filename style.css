@@ -1,29 +1,47 @@
-body{
-  background-color:#3A2E3F ;
-}
-.chessboard{
-    position: relative;
+body {
+    background-color: #3A2E3F;
     display: flex;
-    flex-direction: column;
+    justify-content: center; 
+    align-items: center;    
+    height: 100vh;           
+    margin: 0;
+}
+.chessboard{ 
+    position: relative;
     width: 480px;
     height: 480px;
-    margin: auto;
-}
+} 
+
 .row{
     display: flex;
 }
 .square{
     width: 60px;
     height: 60px;
+    position: relative;
 }
 .white{
-   /* background-color:#EBECD0 #f0d9b5;
-   #b58863*/
     background-color: #EADCF8;
+    color: #7E57C2 ;
 }
 .black{
     background-color: #7E57C2;
+    color: #EADCF8;
 }
+.file-label {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  font: bold 0.8em  sans-serif;
+}
+
+.rank-label {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  font:bold 0.8em sans-serif;
+}
+
 img{
  width: 60px;
  cursor: grab;
@@ -34,32 +52,24 @@ img.dragging{
   cursor: grabbing !important;
    z-index: 1000;
    transition: none;
+   scale: 1.2;
 }
+.white.hovered {
+    outline: 3px solid #A67BC8; 
+    outline-offset: -3px;
+}
+
+.black.hovered {
+    outline: 3px solid #D1B3FF; 
+    outline-offset: -3px;
+}
+
 .point{
+    position: absolute;
+    top :20px;
+    left :20px;
     height: 20px;
     width: 20px;
     background-color: rgba(0, 0, 0, 0.2);
     border-radius: 10px;
-}
-.promotion{
-  position: absolute;
-  border-radius: 0px;
-  width: 60px;
-  height: 60px;
-  background-color: white;
-
-}
-.attack{
-    font-size: 60px;
-    position: absolute;
-    width: 0px;
-    height: 0px;
-    left: 0px;
-    color: rgba(0, 0, 0, 0.2);
-}
-.warning{
-  width: 60px;
-  height: 60px;
-  position: absolute;
-  border-radius: 0px;
 }
