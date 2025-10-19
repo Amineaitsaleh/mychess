@@ -1,16 +1,30 @@
 import * as boardUI from './UI.js';
 import * as Chess from './chessLogic.js';
 
+let board= boardUI.board; // Reference to the chessboard container
+let dragEnabled = true;
+
+export function stopDrag() {
+  dragEnabled = false;
+}
+
+export function startDrag() {
+  dragEnabled = true;
+}
+
 // Initialize drag & drop functionality for chess pieces
-export function initDragAndDrop(board) {
+export function initDragAndDrop() {
+    
     let currentPiece = null; // Currently dragged piece
     let movesp = null;       // Possible moves for the selected piece
     let closest = null;      // Closest square to the mouse
     let start = null;        // Starting square of the dragged piece
+    let end = null ;
     let offsetX = 0, offsetY = 0; // Mouse offset inside the piece
 
     // Mouse down event: start dragging a piece
     board.addEventListener('mousedown', (e) => {
+        if(!dragEnabled) return;// Exit if drag functionality is disabled
         if(e.target.tagName === 'IMG'){ // Only if a piece is clicked
             currentPiece = e.target;
             currentPiece.classList.add('dragging');
@@ -27,6 +41,7 @@ export function initDragAndDrop(board) {
 
     // Mouse move event: move the piece along with the mouse
     document.addEventListener('mousemove', (e) => {
+        if(!dragEnabled) return;// Exit if drag functionality is disabled
         if (currentPiece) {
             const boardRect = board.getBoundingClientRect();
 
@@ -45,23 +60,35 @@ export function initDragAndDrop(board) {
 
     // Mouse up event: drop the piece
     document.addEventListener('mouseup', (e) => {
+        if(!dragEnabled) return; // Exit if drag functionality is disabled
         if(currentPiece){
-            currentPiece.classList.remove('dragging');
+            currentPiece.classList.remove('dragging'); // Remove visual dragging effect
 
-            // Check if the drop square is valid (highlighted)
-            if(closest && (closest.querySelector('.point') || closest.querySelector('.attack'))){
-                let end = { row: parseInt(closest.dataset.row), col: parseInt(closest.dataset.col) };
-                Chess.move(start ,end);               // Update chess logic
-                boardUI.movePiece(currentPiece ,end); // Update UI piece position
+            let move;
+            if(closest && movesp){
+                // Determine the target square where the piece is dropped
+                end = { row: parseInt(closest.dataset.row), col: parseInt(closest.dataset.col) };
+                
+                // Find the corresponding legal move for this drop
+                move = movesp.find(move => {
+                    return move.to.row === end.row && move.to.col === end.col
+                })
+            } 
+
+            if(!move) {
+                // If the drop doesn't match a legal move
+                move = start; // Revert to original position
+                if(closest && ((closest.dataset.row != move.row) || (closest.dataset.col != move.col))){
+                    move.illegal = true; // Mark move as illegal 
+                }
             }
-            else{
-                // Illegal move: return the piece to its original square
-                boardUI.movePiece(currentPiece,start,1);
-            }
-            // Reset drag state
-            currentPiece = movesp = null;
-            if(closest) closest.classList.remove('hovered');
-            boardUI.clearHighlights(); // Remove all move highlights
+
+            boardUI.movePiece(currentPiece ,move); // Update UI piece position based on move
+
+            // Reset drag state and visual highlights
+            if(closest) closest.classList.remove('hovered'); // Remove hover effect from last square
+            boardUI.clearHighlights(); // Remove all move highlights        
+            currentPiece = closest = movesp = start = end = null; // Clear drag variables
         }
     });
 }
