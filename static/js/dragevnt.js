@@ -1,5 +1,5 @@
 import * as boardUI from './UI.js';
-import * as Chess from './chessLogic.js';
+import playSound from './sounds.js';
 
 let board= boardUI.board; // Reference to the chessboard container
 let dragEnabled = true;
@@ -23,7 +23,7 @@ export function initDragAndDrop() {
     let offsetX = 0, offsetY = 0; // Mouse offset inside the piece
 
     // Mouse down event: start dragging a piece
-    board.addEventListener('mousedown', (e) => {
+    board.addEventListener('mousedown', async(e) => {
         if(!dragEnabled) return;// Exit if drag functionality is disabled
         if(e.target.tagName === 'IMG'){ // Only if a piece is clicked
             currentPiece = e.target;
@@ -32,9 +32,10 @@ export function initDragAndDrop() {
             const pieceRect = currentPiece.getBoundingClientRect();
             offsetX = e.clientX - pieceRect.left; // Store mouse offset
             offsetY = e.clientY - pieceRect.top;
-
             start = boardUI.getSquarePosition(currentPiece); // Get the start square
-            movesp = Chess.getMoves(start);                 // Get possible moves
+            console.log('Start Square:', start);
+            movesp = await getMoves(start);                 // Get possible moves
+            console.log(movesp);
             boardUI.highlightMoves(movesp);                // Highlight possible squares
         }
     });
@@ -59,7 +60,7 @@ export function initDragAndDrop() {
     });
 
     // Mouse up event: drop the piece
-    document.addEventListener('mouseup', (e) => {
+    document.addEventListener('mouseup',async (e) => {
         if(!dragEnabled) return; // Exit if drag functionality is disabled
         if(currentPiece){
             currentPiece.classList.remove('dragging'); // Remove visual dragging effect
@@ -77,13 +78,18 @@ export function initDragAndDrop() {
 
             if(!move) {
                 // If the drop doesn't match a legal move
-                move = start; // Revert to original position
-                if(closest && ((closest.dataset.row != move.row) || (closest.dataset.col != move.col))){
-                    move.illegal = true; // Mark move as illegal 
+                if(closest && ((closest.dataset.row != start.row) || (closest.dataset.col != start.col))){
+                    playSound('illegal'); // Play illegal move sound
                 }
-            }
+                currentPiece.style.left = `${start.col * 55}px`; // Reset piece to original column
+                currentPiece.style.top = `${start.row * 55}px`;  // Reset piece to original row 
 
-            boardUI.movePiece(currentPiece ,move); // Update UI piece position based on move
+            }
+            else {
+                if(await boardUI.playMove(currentPiece, move))    // Update UI and apply the move in the logic
+                    boardUI.engineTurn();                   // Trigger engine's turn after player's move
+        
+            }
 
             // Reset drag state and visual highlights
             if(closest) closest.classList.remove('hovered'); // Remove hover effect from last square
@@ -92,3 +98,17 @@ export function initDragAndDrop() {
         }
     });
 }
+async function getMoves(square) {
+    try {
+        let response = await fetch('/api/get_moves', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({square})
+        });
+        let data = await response.json();
+        return data.moves; 
+    } catch (err) {
+        console.error(err);
+    }
+}
+

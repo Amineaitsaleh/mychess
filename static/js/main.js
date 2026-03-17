@@ -9,3 +9,4 @@ boardUI.initPiece();
 
 // Enable drag & drop functionality for the pieces
 drag.initDragAndDrop();
+

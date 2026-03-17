@@ -1,0 +1,34 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+venv_pypy/
+
+# Flask / general
+instance/
+*.db
+*.sqlite3
+*.log
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Pytest / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Pipenv / Poetry
+Pipfile.lock
+poetry.lock
