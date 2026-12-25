@@ -32,3 +32,20 @@ htmlcov/
 # Pipenv / Poetry
 Pipfile.lock
 poetry.lock
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+venv_pypy/
+.venv/
+
+# Temporary patches and installers
+*.patch
+Atlas02_Time.py
+Atlas02_UI.py
+
+# Environment variables
+.env

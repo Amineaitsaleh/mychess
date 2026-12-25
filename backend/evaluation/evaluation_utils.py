@@ -97,24 +97,30 @@ def get_pst_value (piece, row, col, endgam ) :
     else:
         return pst[7-row][col]
  
-def position_evaluation (board,color):
+def position_evaluation(game_state, color):
     position = 0
-    endgam = False
     total_material = 0
-    for row in board :
-        for piece in row :
-            if piece != "." :
-                total_material += piece_value(piece[1])
-    if total_material < 1400 :
-        endgam = True
-    for r in range(8):
-        for c in range(8):
-            piece = board[r][c]
-            if piece != "." :
-                if piece[0]== color :
-                    position += get_pst_value(piece, r, c, endgam)
-                else :
-                    position -= get_pst_value(piece, r, c, endgam)
+
+
+    for side in ['w', 'b']:
+        for p in game_state.pieces_pos[side]:
+            total_material += len(game_state.pieces_pos[side][p]) * piece_value(p)
+
+    endgame = total_material < 1400
+
+    enemy = 'b' if color == 'w' else 'w'
+
+    for p in game_state.pieces_pos[color]:
+        for (r, c) in game_state.pieces_pos[color][p]:
+            piece = color + p
+            position += get_pst_value(piece, r, c, endgame)
+
+
+    for p in game_state.pieces_pos[enemy]:
+        for (r, c) in game_state.pieces_pos[enemy][p]:
+            piece = enemy + p
+            position -= get_pst_value(piece, r, c, endgame)
+
     return position
 
 def pawne_structure (board): 

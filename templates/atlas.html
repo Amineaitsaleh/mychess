@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas Chess · Play</title>
+    <link rel="icon" href="/static/assets/images/atlas.svg?v=3" />
+    <link rel="stylesheet" href="/static/css/atlas.css?v=3" />
+    <script type="module" src="/static/js/atlas.js?v=3"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/static/assets/images/atlas.svg?v=3" alt="" />Atlas Chess</a>
+        <nav>
+          <button id="play" class="active">Play</button><button id="review">Analysis</button
+          ><button id="about">About</button>
+        </nav>
+        <div class="tools">
+          <button id="sound" title="Mute sound"></button
+          ><button id="settings" title="Board settings"></button>
+        </div>
+      </div>
+    </header>
+    <main id="arena" aria-label="Game">
+      <section id="stage">
+        <div id="meter" title="Static evaluation">
+          <div id="whiteBar"></div>
+          <b id="score">0.0</b>
+        </div>
+        <div id="frame"><div id="board" role="group" aria-label="Chessboard"></div></div>
+      </section>
+      <aside>
+        <div id="black" class="player">
+          <div class="identity">
+            <span class="eyebrow">Chess engine</span>
+            <strong>Atlas<span>02</span></strong>
+            <div class="taken"></div>
+          </div>
+          <time title="Time used by Atlas02">00:00</time>
+        </div>
+        <div class="levels card">
+          <div class="line"><strong id="atlas-level">Difficulty</strong><span id="budget"></span></div>
+          <div id="levels" role="group" aria-labelledby="atlas-level">
+            <button value="easy">Easy</button>
+            <button value="medium">Medium</button>
+            <button value="hard">Hard</button>
+            <button value="expert">Expert</button>
+          </div>
+        </div>
+        <section class="card moves">
+          <div class="line heading">
+            <h2><span id="notation"></span>Move history</h2>
+            <button id="export" title="Download PGN" aria-label="Download PGN">PGN</button>
+          </div>
+          <div id="status" role="status"></div>
+          <div id="analysis" hidden>
+            <div class="line"><span>Static evaluation</span><b id="reading"></b></div>
+            <div id="plot"></div>
+          </div>
+          <div class="labels"><span>#</span><span>White</span><span>Black</span></div>
+          <div id="list"></div>
+          <div class="transport">
+            <button id="first" title="Starting position (Home)"></button
+            ><button id="prev" title="Previous move (←)"></button
+            ><button id="next" title="Next move (→)"></button
+            ><button id="last" title="Latest move (End)"></button>
+          </div>
+        </section>
+        <div id="white" class="player">
+          <div class="avatar" id="person"></div>
+          <div>
+            <strong>You</strong>
+            <div class="taken"></div>
+          </div>
+          <time title="Time used by White">00:00</time>
+        </div>
+
+        <div class="actions">
+          <button id="newGame" class="primary">New game</button
+          ><button class="card" id="flip" title="Flip board (F)"></button>
+        </div>
+      </aside>
+    </main>
+    <dialog>
+      <div class="line">
+        <h2 id="title"></h2>
+        <button id="close" title="Close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="alert" hidden></div>
+  </body>
+</html>

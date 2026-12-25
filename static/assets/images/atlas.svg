@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <title>Atlas Chess</title>
+ <defs><linearGradient id="sun" x2=".3" y2="1"><stop stop-color="#ffe2a3"/><stop offset=".5" stop-color="#f5c55b"/><stop offset="1" stop-color="#d4a32e"/></linearGradient></defs>
+ <g fill="url(#sun)">
+  <path d="M6 5Q6 3 8 3H19V13H25V3H39V13H45V3H56Q58 3 58 5V19L52 25V39L42 28L38 32L29 20L12 43V25L6 19Z"/>
+  <path d="M5 53L29 27L46 50L29 38L19 53ZM40 36L42 34L59 53H50Z"/>
+  <path d="M7 56H57L60 61H4Z"/>
+ </g>
+</svg>
